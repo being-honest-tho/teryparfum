@@ -9,7 +9,6 @@ __pycache__/
 
 # Artifacts de test / audits
 audit2/
-preview.png
 
 # Photos dupliquées à la racine (les vraies sont dans static/img/)
 tp0.webp
