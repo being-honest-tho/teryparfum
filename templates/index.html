@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+{% block title %}TeryParfum — Extrait de Parfum | Haute Parfumerie Québec{% endblock %}
+{% block content %}
+
+<!-- ═══════════ PRODUIT (galerie + achat, façon Sephora/Dior) ═══════════ -->
+<section class="hero" id="produit">
+  <div class="container hero-inner">
+    <div class="hero-visual">
+      <div class="gallery">
+        <div class="gallery-main">
+          <img id="galleryMain" src="{{ url_for('static', filename='img/tp0.webp') }}"
+               alt="Flacon TeryParfum — Extrait de Parfum Signature" width="720" height="720">
+        </div>
+        <div class="gallery-thumbs">
+          {% for i in range(5) %}
+          <button type="button" class="gallery-thumb{% if i == 0 %} active{% endif %}"
+                  data-full="{{ url_for('static', filename='img/tp%d.webp' % i) }}"
+                  data-alt="Flacon TeryParfum — Extrait de Parfum Signature (vue {{ i + 1 }})"
+                  aria-label="Vue {{ i + 1 }} du flacon">
+            <img src="{{ url_for('static', filename='img/tp%d.webp' % i) }}"
+                 alt="Vue {{ i + 1 }} du flacon TeryParfum" width="144" height="144" loading="lazy">
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <p class="eyebrow">TeryParfum — Haute parfumerie</p>
+      <h1>{{ product_name }}</h1>
+      <p class="hero-tagline">{{ product_tagline }}</p>
+      <p class="hero-desc">{{ product_desc }}</p>
+
+      <div class="hero-badges">
+        <span class="badge badge-tenue">Longue tenue · {{ tenue }}</span>
+        <span class="badge">{{ concentration }}&nbsp;% de concentration</span>
+        <span class="badge">Sillage intense</span>
+      </div>
+
+      <div class="buy-box">
+        <div class="buy-price">
+          <span class="buy-price-label">Prix</span>
+          <span class="buy-price-value" data-unit="{{ price }}">{{ price|money }} <small>CAD</small></span>
+          <span class="buy-price-note">Extrait de parfum — {{ concentration }} % de concentration</span>
+        </div>
+        <form method="post" action="{{ url_for('cart_add') }}" class="js-add-cart">
+          <div class="buy-size">
+            {% for s in sizes %}
+            <label class="size-option">
+              <input type="radio" name="size" value="{{ s.key }}"
+                     {% if loop.first %}checked{% endif %}
+                     data-price="{{ s.price }}" data-label="{{ s.label }}">
+              <span class="size-label">{{ s.label }}</span>
+              <span class="size-price">{{ s.price|money }}</span>
+            </label>
+            {% endfor %}
+          </div>
+          <div class="buy-qty">
+            <button type="button" class="qty-btn" data-step="-1" aria-label="Diminuer la quantité">−</button>
+            <input type="number" name="qty" class="qty-input" value="1" min="1" max="20">
+            <button type="button" class="qty-btn" data-step="1" aria-label="Augmenter la quantité">+</button>
+          </div>
+          <button type="submit" class="btn btn-dark btn-buy">Ajouter au panier</button>
+        </form>
+      </div>
+      <p class="hero-note">{{ SHIPPING_DELAY }} · Paiement sécurisé</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BANDEAU SIGNATURE ═══════════ -->
+<section class="band">
+  <div class="container band-inner">
+    <span>Extrait de Parfum</span><i>◆</i>
+    <span>{{ concentration }} % d'essences</span><i>◆</i>
+    <span>Tenue {{ tenue }}</span><i>◆</i>
+    <span>Livraison 24-48 h au Québec</span>
+  </div>
+</section>
+
+<!-- ═══════════ DÉTAILS ═══════════ -->
+<section class="product" id="details">
+  <div class="container details">
+    <p class="eyebrow center">Les détails</p>
+    <h2 class="center">Un extrait de parfum d'exception</h2>
+
+    <div class="tenue-banner">
+      <div>
+        <strong>Longue tenue : {{ tenue }}</strong>
+        <span>Sillage intense, du matin au soir.</span>
+      </div>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec">
+        <span class="spec-label">Concentration</span>
+        <span class="spec-value">{{ concentration }} % d'essences</span>
+      </div>
+      <div class="spec">
+        <span class="spec-label">Tenue</span>
+        <span class="spec-value spec-gold">{{ tenue }}</span>
+      </div>
+      <div class="spec">
+        <span class="spec-label">Sillage</span>
+        <span class="spec-value">{{ sillage }}</span>
+      </div>
+      <div class="spec">
+        <span class="spec-label">Famille olfactive</span>
+        <span class="spec-value">Boisée — Lavande — Ambrée</span>
+      </div>
+    </div>
+
+    <p class="product-footnote">{{ SHIPPING_DELAY }} — {{ SHIPPING_FEE|money }}, offerte dès {{ FREE_SHIPPING_THRESHOLD|money }}.</p>
+  </div>
+</section>
+
+<!-- ═══════════ NOTES DE PARFUM ═══════════ -->
+<section class="notes" id="notes">
+  <div class="container notes-inner">
+    <div class="notes-visual">
+      <img src="{{ url_for('static', filename='img/tp2.webp') }}"
+           alt="Flacon TeryParfum — vue rapprochée de l'extrait de parfum" width="720" height="720">
+    </div>
+    <div class="notes-content">
+      <p class="eyebrow">Les notes de parfum</p>
+      <h2>Une pyramide olfactive d'exception</h2>
+      <p class="notes-intro">Trois niveaux de notes, révélés au fil des heures.</p>
+
+      <div class="pyramid">
+        {% for key, note in notes.items() %}
+        <div class="pyramid-row py-{{ key }}">
+          <div class="pyramid-head">
+            <span class="pyramid-dot"></span>
+            <div>
+              <h3>{{ note.name }}</h3>
+              <p>{{ note.subtitle }}</p>
+            </div>
+          </div>
+          <div class="pyramid-bar">
+            {% for n in note.notes %}<span>{{ n }}</span>{% if not loop.last %}<i>·</i>{% endif %}{% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LIVRAISON & PAIEMENT ═══════════ -->
+<section class="info" id="info">
+  <div class="container">
+    <p class="eyebrow center">Commandez en toute confiance</p>
+    <h2 class="center">Livraison &amp; paiement</h2>
+    <div class="info-grid">
+      <div class="info-card">
+        <span class="info-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 6.5h11v10H2z"/><path d="M13 9.5h4l3 3v4h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg></span>
+        <h3>Livraison 24 à 48 h</h3>
+        <p>Partout au Québec. 9,95 $, offerte dès 150 $.</p>
+      </div>
+      <div class="info-card">
+        <span class="info-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="2"/><path d="M2.5 9.5h19"/><path d="M6 14h4"/></svg></span>
+        <h3>Carte bancaire</h3>
+        <p>Visa, Mastercard, Amex. Sécurisé.</p>
+      </div>
+      <div class="info-card">
+        <span class="info-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5"/><path d="M3 10h18"/><path d="M5.5 10v6M9.5 10v6M14.5 10v6M18.5 10v6"/><path d="M3.5 19.5h17"/></svg></span>
+        <h3>Virement bancaire</h3>
+        <p>Expédition dès réception.</p>
+      </div>
+      <div class="info-card">
+        <span class="info-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="1.5"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span>
+        <h3>Espèces — en personne</h3>
+        <p>À la livraison ou sur rendez-vous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CTA FINAL ═══════════ -->
+<section class="cta-band">
+  <div class="container cta-inner">
+    <h2>Prêt à commander ?</h2>
+    <p>{{ SHIPPING_DELAY }}. Paiement sécurisé.</p>
+    <a class="btn btn-gold" href="#produit">Ajouter au panier</a>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+# Données locales / secrets — ne jamais publier
+tery.db
+config.json
+server.pid
+
+# Python
+__pycache__/
+*.pyc
+
+# Artifacts de test / audits
+audit2/
+preview.png
+
+# Photos dupliquées à la racine (les vraies sont dans static/img/)
+tp0.webp
+tp1.webp
+tp2.webp
+tp3.webp
+tp4.webp

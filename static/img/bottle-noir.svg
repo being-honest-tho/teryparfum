@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16130d"/>
+      <stop offset="1" stop-color="#0d0b07"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#c9a45c" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#c9a45c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#f6ecd0"/>
+      <stop offset="0.3" stop-color="#eed7a5"/>
+      <stop offset="0.6" stop-color="#ddbd7c"/>
+      <stop offset="1" stop-color="#c2995a"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.5"/>
+      <stop offset="0.35" stop-color="#ffffff" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2dcab"/>
+      <stop offset="0.45" stop-color="#cfaa62"/>
+      <stop offset="0.8" stop-color="#9c7634"/>
+      <stop offset="1" stop-color="#d3ad68"/>
+    </linearGradient>
+    <linearGradient id="goldBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7d5c26"/>
+      <stop offset="0.5" stop-color="#c9a45c"/>
+      <stop offset="1" stop-color="#7d5c26"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+  <ellipse cx="400" cy="924" rx="230" ry="27" fill="#000000" opacity="0.38"/>
+  <ellipse cx="400" cy="922" rx="152" ry="15" fill="#000000" opacity="0.25"/>
+  <path d="M 362 330 L 438 330 L 438 420 C 444 458 488 470 546 478 L 560 480 L 560 842 C 560 862 544 878 524 878 L 276 878 C 256 878 240 862 240 842 L 240 480 L 254 478 C 312 470 356 458 362 420 Z" fill="url(#glass)" stroke="#b3975f" stroke-opacity="0.35" stroke-width="2"/>
+  <path d="M 362 330 L 438 330 L 438 420 C 444 458 488 470 546 478 L 560 480 L 560 842 C 560 862 544 878 524 878 L 276 878 C 256 878 240 862 240 842 L 240 480 L 254 478 C 312 470 356 458 362 420 Z" fill="url(#sheen)"/>
+  <ellipse cx="400" cy="802" rx="148" ry="58" fill="#fff7e0" opacity="0.16"/>
+  <ellipse cx="400" cy="848" rx="110" ry="24" fill="#f7e7c3" opacity="0.28"/>
+  <rect x="258" y="505" width="26" height="330" rx="13" fill="#ffffff" opacity="0.34"/>
+  <rect x="246" y="500" width="5" height="356" rx="2.5" fill="#ffffff" opacity="0.45"/>
+  <rect x="521" y="545" width="18" height="270" rx="9" fill="#ffffff" opacity="0.12"/>
+  <rect x="364" y="334" width="8" height="80" rx="4" fill="#ffffff" opacity="0.28"/>
+  <rect x="306" y="560" width="188" height="150" rx="8" fill="#191510" opacity="0.97" stroke="#b3975f" stroke-width="1.5"/>
+  <text x="400" y="636" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="26" letter-spacing="3" fill="#e9dcc0">TERYPARFUM</text>
+  <line x1="345" y1="654" x2="455" y2="654" stroke="#b3975f" stroke-width="1"/>
+  <text x="400" y="684" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="3" fill="#c9a45c">EXTRAIT DE PARFUM</text>
+  <rect x="352" y="150" width="96" height="140" rx="10" fill="url(#gold)"/>
+  <rect x="350" y="282" width="100" height="16" rx="5" fill="#8a642a"/>
+  <rect x="362" y="160" width="10" height="112" rx="5" fill="#ffffff" opacity="0.45"/>
+  <rect x="353" y="156" width="3.5" height="124" rx="1.75" fill="#ffffff" opacity="0.6"/>
+  <rect x="352" y="252" width="96" height="2" fill="#7c5a24" opacity="0.55"/>
+  <rect x="348" y="304" width="104" height="26" rx="6" fill="url(#goldBand)"/>
+</svg>

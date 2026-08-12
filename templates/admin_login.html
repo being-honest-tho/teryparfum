@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Administration — TeryParfum{% endblock %}
+{% block content %}
+
+<section class="page">
+  <div class="container container-narrow">
+    <div class="login-card">
+      <p class="eyebrow center">Administration</p>
+      <h1 class="login-title">TeryParfum</h1>
+      {% if error %}
+      <div class="flash flash-error">{{ error }}</div>
+      {% endif %}
+      <form method="post" action="{{ url_for('admin_login') }}" class="login-form">
+        <div class="field">
+          <label for="username">Identifiant</label>
+          <input type="text" id="username" name="username" required autocomplete="username"
+                 value="{{ request.form.get('username', '') }}">
+        </div>
+        <div class="field">
+          <label for="password">Mot de passe</label>
+          <input type="password" id="password" name="password" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-dark btn-block">Se connecter</button>
+      </form>
+      <p class="login-back"><a href="{{ url_for('index') }}">← Retour à la boutique</a></p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

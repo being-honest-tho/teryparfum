@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}TeryParfum — Extrait de Parfum{% endblock %}</title>
+<meta name="description" content="TeryParfum — Maison de haute parfumerie. Extrait de parfum à 30 % de concentration, tenue de 6 heures, pensé pour vos sorties — soirées, mariages, boîtes de nuit. Livraison 24 à 48 h partout au Québec.">
+<link rel="icon" href="{{ url_for('static', filename='img/favicon.svg') }}" type="image/svg+xml">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="announce">
+  <div class="container announce-inner">
+    <span>Livraison 24 à 48 h partout au Québec</span>
+    <span class="announce-dot">◆</span>
+    <span>Offerte dès {{ FREE_SHIPPING_THRESHOLD|money }} d'achat</span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="{{ url_for('index') }}#produit">Le Parfum</a>
+      <a href="{{ url_for('index') }}#notes">Notes</a>
+      <a href="{{ url_for('index') }}#info">Livraison &amp; Paiement</a>
+    </nav>
+    <a class="logo" href="{{ url_for('index') }}">
+      TERYPARFUM<span>Extrait de Parfum</span>
+    </a>
+    <div class="header-actions">
+      <a class="cart-link" href="{{ url_for('cart_page') }}" aria-label="Voir mon panier">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <path d="M6 7h12l1.2 12.2a1.6 1.6 0 0 1-1.6 1.8H6.4a1.6 1.6 0 0 1-1.6-1.8L6 7Z"/>
+          <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+        </svg>
+        <span class="cart-count">{% if cart_count %}{{ cart_count }}{% endif %}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="container flashes">
+      {% for cat, msg in messages %}
+        <div class="flash flash-{{ cat }}">{{ msg }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+{% block content %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">TERYPARFUM</div>
+      <p class="footer-tagline">Extrait de parfum — haute parfumerie québécoise.</p>
+      <p class="footer-tenue">Tenue : 6 heures sur la peau.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p><a href="mailto:{{ COMPANY_EMAIL }}">{{ COMPANY_EMAIL }}</a></p>
+      <p>{{ COMPANY_CITY }}</p>
+    </div>
+    <div class="footer-col">
+      <h4>Paiement</h4>
+      <p>Carte bancaire — Visa, Mastercard, Amex</p>
+      <p>Virement bancaire</p>
+      <p>Espèces — remise en main propre</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">© 2026 TeryParfum — Tous droits réservés.</div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

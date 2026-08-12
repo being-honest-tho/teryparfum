@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Mon panier — TeryParfum{% endblock %}
+{% block content %}
+
+<section class="page">
+  <div class="container">
+    <p class="eyebrow">Boutique</p>
+    <h1 class="page-title">Mon panier</h1>
+
+    {% if not items %}
+    <div class="empty-cart">
+      <p>Votre panier est vide.</p>
+      <a class="btn btn-dark" href="{{ url_for('index') }}#produit">Découvrir l'extrait de parfum</a>
+    </div>
+    {% else %}
+
+    <div class="cart-layout">
+      <div class="cart-items">
+        {% for item in items %}
+        <div class="cart-row">
+          <img class="cart-thumb" src="{{ url_for('static', filename='img/tp0.webp') }}"
+               alt="{{ product_name }}" width="84" height="105">
+          <div class="cart-info">
+            <h3>{{ product_name }}</h3>
+            <p class="cart-meta">{{ item.label }} · Extrait de parfum — 30 % de concentration</p>
+            <p class="cart-price">{{ item.price|money }}</p>
+          </div>
+          <form method="post" action="{{ url_for('cart_update') }}" class="qty-form">
+            <input type="hidden" name="key" value="{{ item.key }}">
+            <button type="button" class="qty-btn" data-step="-1" aria-label="Diminuer la quantité">−</button>
+            <input type="number" name="qty" class="qty-input" value="{{ item.qty }}" min="1" max="20">
+            <button type="button" class="qty-btn" data-step="1" aria-label="Augmenter la quantité">+</button>
+          </form>
+          <div class="cart-line-total">{{ item.subtotal|money }}</div>
+          <form method="post" action="{{ url_for('cart_remove') }}">
+            <input type="hidden" name="key" value="{{ item.key }}">
+            <button type="submit" class="cart-remove" aria-label="Retirer du panier">✕</button>
+          </form>
+        </div>
+        {% endfor %}
+        <a class="cart-continue" href="{{ url_for('index') }}#produit">← Continuer mes achats</a>
+      </div>
+
+      <aside class="cart-summary">
+        <h3>Résumé de la commande</h3>
+        <div class="summary-row"><span>Sous-total</span><span>{{ totals.subtotal|money }}</span></div>
+        <div class="summary-row">
+          <span>Livraison (24 à 48 h, Québec)</span>
+          <span>{% if totals.shipping == 0 %}<b class="free">Offerte</b>{% else %}{{ totals.shipping|money }}{% endif %}</span>
+        </div>
+        {% if totals.shipping > 0 %}
+        <p class="summary-hint">La livraison est offerte dès {{ FREE_SHIPPING_THRESHOLD|money }} d'achat.</p>
+        {% endif %}
+        <div class="summary-row summary-total"><span>Total</span><span>{{ totals.total|money }}</span></div>
+        <a class="btn btn-dark btn-block" href="{{ url_for('checkout') }}">Passer la commande</a>
+        <p class="summary-safe">Paiement sécurisé — carte bancaire, virement ou espèces</p>
+      </aside>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

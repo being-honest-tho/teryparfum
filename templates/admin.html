@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Commandes — Administration TeryParfum{% endblock %}
+{% block content %}
+
+<section class="page">
+  <div class="container container-wide">
+    <div class="admin-head">
+      <div>
+        <p class="eyebrow">Administration</p>
+        <h1 class="page-title">Commandes</h1>
+      </div>
+      <a class="btn btn-ghost btn-sm" href="{{ url_for('admin_logout') }}">Déconnexion</a>
+    </div>
+
+    <div class="count-chips">
+      <a class="chip {% if not status_filter %}chip-active{% endif %}"
+         href="{{ url_for('admin_dashboard') }}">Toutes · {{ counts.total }}</a>
+      {% for key, label in admin_status.items() %}
+      <a class="chip {% if status_filter == key %}chip-active{% endif %}"
+         href="{{ url_for('admin_dashboard', status=key) }}">{{ label }} · {{ counts[key] }}</a>
+      {% endfor %}
+    </div>
+
+    {% if not orders %}
+    <div class="empty-cart"><p>Aucune commande{% if status_filter %} pour ce statut{% endif %}.</p></div>
+    {% else %}
+    <table class="admin-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Référence</th>
+          <th>Client</th>
+          <th>Paiement</th>
+          <th>Total</th>
+          <th>Statut</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td>{{ o.created_at[:16] }}</td>
+          <td><a class="ref-link" href="{{ url_for('admin_order', oid=o.id) }}">{{ o.ref }}</a></td>
+          <td>{{ o.first_name }} {{ o.last_name }}<br>
+            <span class="cell-sub">{{ o.city }}, {{ o.province }}</span></td>
+          <td>{{ PAYMENT_METHODS[o.payment_method]['label'] }}</td>
+          <td>{{ o.total|money }}</td>
+          <td><span class="badge-status st-{{ o.admin_status }}">{{ admin_status[o.admin_status] }}</span></td>
+          <td><a class="btn btn-ghost btn-sm" href="{{ url_for('admin_order', oid=o.id) }}">Voir</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

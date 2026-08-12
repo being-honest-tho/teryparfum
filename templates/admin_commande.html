@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}{{ order.ref }} — Administration TeryParfum{% endblock %}
+{% block content %}
+
+<section class="page">
+  <div class="container container-narrow">
+    <p class="eyebrow"><a href="{{ url_for('admin_dashboard') }}">← Commandes</a></p>
+    <div class="admin-head">
+      <div>
+        <h1 class="page-title">{{ order.ref }}</h1>
+        <p class="page-sub">{{ order.created_at }} —
+          <span class="badge-status st-{{ order.admin_status }}">{{ admin_status[order.admin_status] }}</span></p>
+      </div>
+    </div>
+
+    <div class="confirm-grid">
+      <div class="confirm-block">
+        <h3>Livraison</h3>
+        <p>{{ order.first_name }} {{ order.last_name }}</p>
+        <p>{{ order.address }}{% if order.apartment %}, {{ order.apartment }}{% endif %}</p>
+        <p>{{ order.city }}, {{ order.province }} {{ order.postal_code }}</p>
+        <p>{{ order.phone }}</p>
+        <p>{{ order.email }}</p>
+      </div>
+      <div class="confirm-block">
+        <h3>Paiement</h3>
+        <p>{{ PAYMENT_METHODS[order.payment_method]['label'] }}</p>
+        {% if order.card_last4 %}<p>Carte se terminant par {{ order.card_last4 }}</p>{% endif %}
+        <p>Sous-total : {{ order.subtotal|money }}</p>
+        <p>Livraison : {% if order.shipping == 0 %}Offerte{% else %}{{ order.shipping|money }}{% endif %}</p>
+        <p class="total-line">Total : {{ order.total|money }}</p>
+      </div>
+    </div>
+
+    <div class="confirm-block">
+      <h3>Articles</h3>
+      {% for item in items %}
+      <div class="summary-item">
+        <span class="summary-qty">{{ item.qty }} ×</span>
+        <span class="summary-name">{{ item.product_name }}{% if item.size_label %} — {{ item.size_label }}{% endif %}</span>
+        <span class="summary-price">{{ (item.price * item.qty)|money }}</span>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="status-box">
+      <h3>Statut de la commande</h3>
+      <form method="post" action="{{ url_for('admin_order_status', oid=order.id) }}" class="status-form">
+        <select name="status">
+          {% for key, label in admin_status.items() %}
+          <option value="{{ key }}" {% if order.admin_status == key %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-dark btn-sm">Mettre à jour</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

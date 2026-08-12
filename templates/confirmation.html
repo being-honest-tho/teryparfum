@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Commande {{ order.ref }} — TeryParfum{% endblock %}
+{% block content %}
+
+<section class="page page-confirm">
+  <div class="container container-narrow">
+
+    <div class="confirm-head">
+      <span class="confirm-check">✓</span>
+      <p class="eyebrow">Commande {{ order.ref }}</p>
+      <h1>Merci, {{ order.first_name }} !</h1>
+      <p class="confirm-status">{{ order.status }}.</p>
+      <p class="confirm-ship">{{ SHIPPING_DELAY }}.</p>
+    </div>
+
+    {% if order.payment_method == 'carte' %}
+    <div class="status-card status-ok">
+      <strong>Paiement accepté.</strong> Carte se terminant par {{ order.card_last4 }}. Votre extrait de parfum
+      sera expédié dans les 24 h.
+    </div>
+    {% elif order.payment_method == 'virement' %}
+    <div class="status-card status-wait">
+      <strong>En attente de votre virement.</strong> Effectuez votre transfert avec la référence
+      <b>{{ order.ref }}</b> :
+      <div class="bank-box bank-box-light">
+        <p><strong>Bénéficiaire :</strong> {{ bank_details.beneficiaire }}</p>
+        <p><strong>Banque :</strong> {{ bank_details.banque }}</p>
+        <p><strong>Institution :</strong> {{ bank_details.institution }} ·
+          <strong>Transit :</strong> {{ bank_details.transit }} ·
+          <strong>Compte :</strong> {{ bank_details.compte }}</p>
+      </div>
+      <p class="status-note">Votre commande sera expédiée dès réception du virement (vérification sous 24 h).</p>
+    </div>
+    {% else %}
+    <div class="status-card status-wait">
+      <strong>Paiement en espèces — à la remise.</strong> Réglez en main propre à la livraison ou lors d'une
+      rencontre convenue ensemble. Un conseiller vous contactera pour fixer le moment.
+    </div>
+    {% endif %}
+
+    <div class="confirm-grid">
+      <div class="confirm-block">
+        <h3>Livraison</h3>
+        <p>{{ order.first_name }} {{ order.last_name }}</p>
+        <p>{{ order.address }}{% if order.apartment %}, {{ order.apartment }}{% endif %}</p>
+        <p>{{ order.city }}, {{ order.province }} {{ order.postal_code }}</p>
+        <p>{{ order.phone }}</p>
+        <p>{{ order.email }}</p>
+      </div>
+      <div class="confirm-block">
+        <h3>Détails de la commande</h3>
+        {% for item in order_items %}
+        <div class="summary-item">
+          <span class="summary-qty">{{ item.qty }} ×</span>
+          <span class="summary-name">{{ item.product_name }}{% if item.size_label %} — {{ item.size_label }}{% endif %}</span>
+          <span class="summary-price">{{ (item.price * item.qty)|money }}</span>
+        </div>
+        {% endfor %}
+        <div class="summary-row"><span>Sous-total</span><span>{{ order.subtotal|money }}</span></div>
+        <div class="summary-row">
+          <span>Livraison</span>
+          <span>{% if order.shipping == 0 %}<b class="free">Offerte</b>{% else %}{{ order.shipping|money }}{% endif %}</span>
+        </div>
+        <div class="summary-row summary-total"><span>Total</span><span>{{ order.total|money }}</span></div>
+        <p class="summary-safe">Paiement : {{ payment_label }}</p>
+      </div>
+    </div>
+
+    <div class="confirm-cta">
+      <a class="btn btn-dark" href="{{ url_for('index') }}">Retour à la boutique</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
