@@ -136,7 +136,7 @@
       if (priceNote) {
         priceNote.textContent = q > 1
           ? q + " × " + fmt(unit) + " $" + (size ? " · " + size.dataset.label : "")
-          : (size ? size.dataset.label + " — " : "") + "Extrait de parfum — 30 % de concentration";
+          : (size ? size.dataset.label + " — " : "") + "Extrait de parfum";
       }
     }
     buyQty.addEventListener("input", updatePrice);
