@@ -10,9 +10,9 @@ __pycache__/
 # Artifacts de test / audits
 audit2/
 
-# Photos dupliquées à la racine (les vraies sont dans static/img/)
-tp0.webp
-tp1.webp
-tp2.webp
-tp3.webp
-tp4.webp
+# Photos dupliquées à la RACINE uniquement (les vraies sont dans static/img/)
+/tp0.webp
+/tp1.webp
+/tp2.webp
+/tp3.webp
+/tp4.webp
